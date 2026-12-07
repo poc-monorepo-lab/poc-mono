@@ -1,6 +1,6 @@
 <Activity x:Class="Op_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-  <!-- POC M_EPSILON 1.1.0 -->
+  <!-- POC M_EPSILON 1.2.0 -->
   <Sequence DisplayName="M_EPSILON/Op_1.xaml">
-    <WriteLine Text="M_EPSILON Op_1.xaml v1.1.0" />
+    <WriteLine Text="M_EPSILON Op_1.xaml v1.2.0" />
   </Sequence>
 </Activity>
