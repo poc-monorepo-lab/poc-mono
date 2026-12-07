@@ -1,0 +1,13 @@
+{
+  "step": "AAA_102_0200_CONSULTA",
+  "modules": [
+    {
+      "name": "UTILITIES",
+      "version": "2.1.0",
+      "target": "Utilities",
+      "path": "MODULOS/UTILITIES",
+      "commit": "c26938d9de45d7dbf0b0e528e0a4f01c513183ba",
+      "tree": "5262177c905f22b8f723121ba6dba35771644129"
+    }
+  ]
+}

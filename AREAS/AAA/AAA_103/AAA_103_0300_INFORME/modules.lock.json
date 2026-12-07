@@ -1,0 +1,37 @@
+{
+  "step": "AAA_103_0300_INFORME",
+  "modules": [
+    {
+      "name": "M_BETA",
+      "version": "1.2.0",
+      "target": "Modules/M_BETA",
+      "path": "MODULOS/M_BETA",
+      "commit": "f2fdc760aaef3d8246549ed00b2c58c15147f129",
+      "tree": "82478cbe23914c82d186791e0f0a17f6b57d8b3c"
+    },
+    {
+      "name": "M_ALFA",
+      "version": "1.0.0",
+      "target": "Modules/M_ALFA",
+      "path": "MODULOS/M_ALFA",
+      "commit": "f66ba14c70ff6182414ada22d639862aadd16804",
+      "tree": "a690cafee2a0314c064989bfd028e9ed1c26976a"
+    },
+    {
+      "name": "M_GAMMA",
+      "version": "1.2.0",
+      "target": "Modules/M_GAMMA",
+      "path": "MODULOS/M_GAMMA",
+      "commit": "98f476a6a47c3225890bf2a4debdbdba72a754d9",
+      "tree": "fa982cd53a9cbbb6adcf644671c94b87674c34b2"
+    },
+    {
+      "name": "UTILITIES",
+      "version": "2.1.0",
+      "target": "Utilities",
+      "path": "MODULOS/UTILITIES",
+      "commit": "c26938d9de45d7dbf0b0e528e0a4f01c513183ba",
+      "tree": "5262177c905f22b8f723121ba6dba35771644129"
+    }
+  ]
+}

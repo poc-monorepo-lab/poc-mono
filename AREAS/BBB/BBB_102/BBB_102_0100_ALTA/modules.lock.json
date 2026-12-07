@@ -1,0 +1,37 @@
+{
+  "step": "BBB_102_0100_ALTA",
+  "modules": [
+    {
+      "name": "M_DELTA",
+      "version": "1.3.0",
+      "target": "Modules/M_DELTA",
+      "path": "MODULOS/M_DELTA",
+      "commit": "40e762c5558c56501504a1eaad66cf2eba91f563",
+      "tree": "be555d9ee1a4a0b9b90bcab7e182bde8d7174995"
+    },
+    {
+      "name": "M_GAMMA",
+      "version": "1.2.0",
+      "target": "Modules/M_GAMMA",
+      "path": "MODULOS/M_GAMMA",
+      "commit": "98f476a6a47c3225890bf2a4debdbdba72a754d9",
+      "tree": "fa982cd53a9cbbb6adcf644671c94b87674c34b2"
+    },
+    {
+      "name": "M_BETA",
+      "version": "1.1.0",
+      "target": "Modules/M_BETA",
+      "path": "MODULOS/M_BETA",
+      "commit": "322c4023d22614a46c81468c1c68d9668001dfb0",
+      "tree": "5b80a814ff05c57a1edbcb006adc91b47196b90b"
+    },
+    {
+      "name": "UTILITIES",
+      "version": "2.0.0",
+      "target": "Utilities",
+      "path": "MODULOS/UTILITIES",
+      "commit": "21783be980cb86775ef1e31823e3c71856376c00",
+      "tree": "c55e34e2569c31aac17f746257bf6e3393ec7ff0"
+    }
+  ]
+}

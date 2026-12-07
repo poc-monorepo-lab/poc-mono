@@ -1,0 +1,6 @@
+<Activity x:Class="Op_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- POC M_BETA 1.1.0 -->
+  <Sequence DisplayName="M_BETA/Op_1.xaml">
+    <WriteLine Text="M_BETA Op_1.xaml v1.1.0" />
+  </Sequence>
+</Activity>

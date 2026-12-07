@@ -1,0 +1,21 @@
+{
+  "step": "AAA_101_0100_CARGA",
+  "modules": [
+    {
+      "name": "M_ALFA",
+      "version": "1.2.0",
+      "target": "Modules/M_ALFA",
+      "path": "MODULOS/M_ALFA",
+      "commit": "1ef4e708b04daa21996a9dea16b446fc747f6d67",
+      "tree": "80fd03b85a0059d51c4edbbd290a87ed9ad00921"
+    },
+    {
+      "name": "UTILITIES",
+      "version": "2.1.0",
+      "target": "Utilities",
+      "path": "MODULOS/UTILITIES",
+      "commit": "c26938d9de45d7dbf0b0e528e0a4f01c513183ba",
+      "tree": "5262177c905f22b8f723121ba6dba35771644129"
+    }
+  ]
+}

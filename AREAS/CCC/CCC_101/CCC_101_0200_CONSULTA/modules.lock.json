@@ -1,0 +1,21 @@
+{
+  "step": "CCC_101_0200_CONSULTA",
+  "modules": [
+    {
+      "name": "M_BETA",
+      "version": "1.2.0",
+      "target": "Modules/M_BETA",
+      "path": "MODULOS/M_BETA",
+      "commit": "f2fdc760aaef3d8246549ed00b2c58c15147f129",
+      "tree": "82478cbe23914c82d186791e0f0a17f6b57d8b3c"
+    },
+    {
+      "name": "UTILITIES",
+      "version": "1.0.0",
+      "target": "Utilities",
+      "path": "MODULOS/UTILITIES",
+      "commit": "9d8e94db94db4d260c10d20b6d5d69869f0bcdc9",
+      "tree": "577f277f6ac0a7f1136f69303792a35b73be9d38"
+    }
+  ]
+}

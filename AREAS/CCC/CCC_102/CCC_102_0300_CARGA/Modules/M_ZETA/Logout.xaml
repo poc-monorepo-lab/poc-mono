@@ -1,0 +1,6 @@
+<Activity x:Class="Logout" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- POC M_ZETA 1.1.0 -->
+  <Sequence DisplayName="M_ZETA/Logout.xaml">
+    <WriteLine Text="M_ZETA Logout.xaml v1.1.0" />
+  </Sequence>
+</Activity>

@@ -1,0 +1,12 @@
+{
+  "name": "CCC_101_0200_CONSULTA",
+  "main": "Main.xaml",
+  "projectVersion": "1.0.0",
+  "targetFramework": "Portable",
+  "dependencies": {
+    "UiPath.System.Activities": "[23.10.0]"
+  },
+  "designOptions": {
+    "outputType": "Process"
+  }
+}

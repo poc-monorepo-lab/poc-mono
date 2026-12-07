@@ -1,0 +1,14 @@
+name: check-locks
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  locks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Verificar módulos de los steps
+        shell: pwsh
+        run: ./.github/scripts/Test-ModuleLocks.ps1 -Base "origin/${{ github.base_ref }}"
