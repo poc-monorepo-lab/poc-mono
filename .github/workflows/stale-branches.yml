@@ -1,0 +1,41 @@
+name: ramas-inactivas
+# Semanal: avisa de ramas dev/fix/mant sin cambios y archiva+borra las abandonadas (sin PR abierto).
+on:
+  schedule:
+    - cron: '0 6 * * 1'   # lunes 06:00 UTC
+  workflow_dispatch:
+    inputs:
+      warn_days: { description: 'Días para avisar', default: '30' }
+      delete_days: { description: 'Días para archivar y borrar', default: '45' }
+      dry_run: { description: 'Solo informar (true/false)', default: 'true' }
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  limpiar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v2
+        id: app
+        with:
+          app-id: ${{ vars.BUMP_APP_ID }}
+          private-key: ${{ secrets.BUMP_APP_KEY }}
+          repositories: ${{ github.event.repository.name }}
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          token: ${{ steps.app.outputs.token }}
+      - name: Revisar ramas
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WARN: ${{ inputs.warn_days || '30' }}
+          DEL: ${{ inputs.delete_days || '45' }}
+          DRY: ${{ inputs.dry_run || 'false' }}
+        run: |
+          git fetch -q origin '+refs/heads/*:refs/remotes/origin/*'
+          $open = @(gh pr list --state open --limit 500 --json headRefName --jq '.[].headRefName')
+          $args = @{ WarnDays = [int]$env:WARN; DeleteDays = [int]$env:DEL; OpenPrBranches = $open; Report = "$env:RUNNER_TEMP/stale.md" }
+          if ($env:DRY -eq 'true') { $args.DryRun = $true }
+          ./.github/scripts/Invoke-StaleBranches.ps1 @args
+          Get-Content "$env:RUNNER_TEMP/stale.md" | Add-Content $env:GITHUB_STEP_SUMMARY
