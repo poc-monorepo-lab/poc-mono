@@ -1,0 +1,33 @@
+name: post-push-master
+# Tras cada push a master (merge de PR o push directo de mantenimiento):
+#  1. Comprueba los manifiestos de los steps tocados (los pushes directos se saltan la comprobación del PR).
+#  2. Crea los tags <step>/v<projectVersion> de los steps cuyo project.json cambió de versión.
+on:
+  push:
+    branches: [master]
+permissions:
+  contents: read
+jobs:
+  verificar-y-etiquetar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v2
+        id: app
+        with:
+          app-id: ${{ vars.BUMP_APP_ID }}
+          private-key: ${{ secrets.BUMP_APP_KEY }}
+          repositories: poc-mono
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          token: ${{ steps.app.outputs.token }}
+      - name: Comprobar manifiestos de lo empujado
+        shell: pwsh
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: ./.github/scripts/Test-ModuleLocks.ps1 -Base $env:BEFORE
+      - name: Tags de versión de step
+        shell: pwsh
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: ./.github/scripts/New-StepTags.ps1 -From $env:BEFORE -Push
