@@ -1,3 +1,4 @@
 # Módulos y automatización: solo el equipo de módulos
 /MODULOS/   @poc-monorepo-lab/modulos-owners
 /.github/   @poc-monorepo-lab/modulos-owners
+/.jenkins/  @poc-monorepo-lab/modulos-owners
