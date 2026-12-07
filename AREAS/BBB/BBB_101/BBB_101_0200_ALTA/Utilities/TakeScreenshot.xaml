@@ -1,6 +1,6 @@
 <Activity x:Class="TakeScreenshot" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-  <!-- POC UTILITIES 2.0.0 -->
+  <!-- POC UTILITIES 2.1.0 -->
   <Sequence DisplayName="UTILITIES/TakeScreenshot.xaml">
-    <WriteLine Text="UTILITIES TakeScreenshot.xaml v2.0.0" />
+    <WriteLine Text="UTILITIES TakeScreenshot.xaml v2.1.0" />
   </Sequence>
 </Activity>
