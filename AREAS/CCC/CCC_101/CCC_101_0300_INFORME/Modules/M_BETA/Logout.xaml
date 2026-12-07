@@ -3,4 +3,4 @@
   <Sequence DisplayName="M_BETA/Logout.xaml">
     <WriteLine Text="M_BETA Logout.xaml v1.2.0" />
   </Sequence>
-</Activity>
+</Activity><!-- FIX mantenimiento: selector -->

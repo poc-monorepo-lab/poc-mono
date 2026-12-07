@@ -3,11 +3,11 @@
   "modules": [
     {
       "name": "M_BETA",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "target": "Modules/M_BETA",
       "path": "MODULOS/M_BETA",
-      "commit": "f2fdc760aaef3d8246549ed00b2c58c15147f129",
-      "tree": "82478cbe23914c82d186791e0f0a17f6b57d8b3c"
+      "commit": "aed1124dd4a14870daf8cf820f5558ad3e2973d8",
+      "tree": "a0ac3940764ce64e02a6bb82dc7bf9685d505ce2"
     },
     {
       "name": "UTILITIES",
