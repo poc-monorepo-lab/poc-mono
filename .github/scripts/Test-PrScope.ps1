@@ -1,5 +1,5 @@
 # Comprueba el alcance de un PR en el monorepo: convención de rama + qué steps/procesos toca.
-#   Rama esperada:  <tipo>/<PROCESO o STEP>[/<descripción>]   tipo ∈ dev, fix, mant
+#   Rama esperada:  <tipo>/<PROCESO o STEP>   tipo ∈ dev, fix, mant   (nombre exacto → una sola rama por step; lo refuerza el ruleset poc-nombres-rama)
 #                   bump/… y bump-jenkins/… (bots) quedan exentos del límite de steps.
 #   -Scope Step     → el PR solo puede tocar 1 step (el de la rama si la rama nombra un step)
 #   -Scope Process  → puede tocar varios steps, pero de 1 solo proceso (el de la rama)
@@ -23,8 +23,8 @@ $changed = @(& git -C $Repo diff --name-only "$Base...$Rev"); if ($LASTEXITCODE)
 if ($Branch -match '^(bump|bump-jenkins)/') {
     "Rama de bot ($Branch): sin límite de steps · ficheros: $($changed.Count)"; exit 0
 }
-if ($Branch -notmatch '^(dev|fix|mant)/([^/]+)(/.+)?$') {
-    Fail "Rama '$Branch' no sigue la convención <dev|fix|mant>/<PROCESO|STEP>[/descripción]"
+if ($Branch -notmatch '^(dev|fix|mant)/([^/]+)$') {
+    Fail "Rama '$Branch' no sigue la convención <dev|fix|mant>/<PROCESO|STEP>"
     $target = $null
 } else {
     $target = $Matches[2]
