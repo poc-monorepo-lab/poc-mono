@@ -3,4 +3,4 @@
   <Sequence DisplayName="M_BETA/Login.xaml">
     <WriteLine Text="M_BETA Login.xaml v1.2.0" />
   </Sequence>
-</Activity><!-- parche sin pasar por el módulo -->
+</Activity>
