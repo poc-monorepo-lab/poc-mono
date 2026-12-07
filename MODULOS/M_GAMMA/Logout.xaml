@@ -1,0 +1,6 @@
+<Activity x:Class="Logout" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- POC M_GAMMA 1.0.0 -->
+  <Sequence DisplayName="M_GAMMA/Logout.xaml">
+    <WriteLine Text="M_GAMMA Logout.xaml v1.0.0" />
+  </Sequence>
+</Activity>
