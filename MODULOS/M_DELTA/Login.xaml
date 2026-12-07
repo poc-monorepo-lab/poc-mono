@@ -1,6 +1,6 @@
 <Activity x:Class="Login" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-  <!-- POC M_DELTA 1.2.0 -->
+  <!-- POC M_DELTA 1.3.0 -->
   <Sequence DisplayName="M_DELTA/Login.xaml">
-    <WriteLine Text="M_DELTA Login.xaml v1.2.0" />
+    <WriteLine Text="M_DELTA Login.xaml v1.3.0" />
   </Sequence>
 </Activity>
