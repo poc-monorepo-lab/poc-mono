@@ -3,4 +3,4 @@
   <Sequence DisplayName="M_ALFA/Login.xaml">
     <WriteLine Text="M_ALFA Login.xaml v1.2.0" />
   </Sequence>
-</Activity>
+</Activity><!-- parche local 162518 -->
