@@ -49,3 +49,4 @@ foreach ($l in $locks) {
 
 "Manifiestos revisados: $($locks.Count) · errores: $($errors.Count)"
 if ($errors.Count) { if (-not $gha) { $errors | ForEach-Object { "  ✗ $_" } }; exit 1 }
+exit 0   # explícito: si no, pwsh devuelve el $LASTEXITCODE del último git (p. ej. ls-tree de un Modules/ inexistente)
