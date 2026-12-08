@@ -1,0 +1,17 @@
+name: check-contract
+# P29/E10: cambios incompatibles en los argumentos de los XAML de un módulo exigen subir versión mayor.
+on:
+  pull_request:
+    paths: ['MODULOS/**']
+permissions:
+  contents: read
+jobs:
+  contrato:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Contrato de argumentos de módulos
+        shell: pwsh
+        run: ./.github/scripts/Test-ModuleContract.ps1 -Base "origin/${{ github.base_ref }}"
