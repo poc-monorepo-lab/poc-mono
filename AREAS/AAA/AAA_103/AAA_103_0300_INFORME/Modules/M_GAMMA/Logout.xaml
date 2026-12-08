@@ -2,8 +2,8 @@
   <x:Members>
 
   </x:Members>
-  <!-- POC M_GAMMA 1.3.0 -->
+  <!-- POC M_GAMMA 1.4.0 -->
   <Sequence DisplayName="M_GAMMA/Logout.xaml">
-    <WriteLine Text="M_GAMMA Logout.xaml v1.3.0" />
+    <WriteLine Text="M_GAMMA Logout.xaml v1.4.0" />
   </Sequence>
 </Activity>
