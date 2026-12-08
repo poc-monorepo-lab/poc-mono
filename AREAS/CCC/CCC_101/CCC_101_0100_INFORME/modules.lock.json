@@ -3,11 +3,11 @@
   "modules": [
     {
       "name": "M_GAMMA",
-      "version": "1.2.0",
+      "version": "1.4.0",
       "target": "Modules/M_GAMMA",
       "path": "MODULOS/M_GAMMA",
-      "commit": "98f476a6a47c3225890bf2a4debdbdba72a754d9",
-      "tree": "fa982cd53a9cbbb6adcf644671c94b87674c34b2"
+      "commit": "19b45bb808925eebe8c3537c59efffd96062b539",
+      "tree": "daba9d330202f282759a89ef2659e3d16e0b365d"
     },
     {
       "name": "M_BETA",
