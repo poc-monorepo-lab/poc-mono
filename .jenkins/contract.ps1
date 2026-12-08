@@ -12,9 +12,9 @@ function Set-Status([string]$state, [string]$desc) {
 Set-Status 'pending' 'Comprobando contrato de módulos'
 try {
     git fetch -q origin "+refs/heads/$($env:CHANGE_TARGET):refs/remotes/origin/$($env:CHANGE_TARGET)"
-    $out = & pwsh -NoProfile -File ./.github/scripts/Test-ModuleContract.ps1 -Base "origin/$env:CHANGE_TARGET"
+    $out = @(& pwsh -NoProfile -File ./.github/scripts/Test-ModuleContract.ps1 -Base "origin/$env:CHANGE_TARGET")
     $code = $LASTEXITCODE
-    $out2 = & pwsh -NoProfile -File ./.github/scripts/Test-StepCalls.ps1 -Base "origin/$env:CHANGE_TARGET"   # D015
+    $out2 = @(& pwsh -NoProfile -File ./.github/scripts/Test-StepCalls.ps1 -Base "origin/$env:CHANGE_TARGET")   # D015
     if ($LASTEXITCODE) { $code = 1 }
     $out += $out2
     $out
