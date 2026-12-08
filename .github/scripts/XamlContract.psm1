@@ -113,4 +113,48 @@ function Test-StepContract($StepDir, $Target, $Changes) {
     @($problems)
 }
 
-Export-ModuleMember -Function Get-XamlContract, Get-XamlInvocations, Compare-XamlContract, Compare-ModuleContract, Test-StepContract
+function Get-Distance([string]$a, [string]$b) {
+    # Levenshtein (para sugerir el nombre correcto en erratas)
+    $d = [int[,]]::new($a.Length + 1, $b.Length + 1)
+    for ($i = 0; $i -le $a.Length; $i++) { $d[$i, 0] = $i }; for ($j = 0; $j -le $b.Length; $j++) { $d[0, $j] = $j }
+    for ($i = 1; $i -le $a.Length; $i++) { for ($j = 1; $j -le $b.Length; $j++) {
+        $c = [int]($a[$i - 1] -cne $b[$j - 1]); $d[$i, $j] = [Math]::Min([Math]::Min($d[($i - 1), $j] + 1, $d[$i, ($j - 1)] + 1), $d[($i - 1), ($j - 1)] + $c) } }
+    $d[$a.Length, $b.Length]
+}
+
+function Test-StepCalls($StepDir) {
+    # Valida TODAS las llamadas de los XAML propios del step contra el contrato del XAML invocado (copia de módulo o XAML del step).
+    # Devuelve objetos {level: error|aviso, msg}. Mensajes estables (sin nº de línea) para comparar con la versión base.
+    $excl = @('Modules', 'Utilities')
+    $lf = Join-Path $StepDir 'modules.lock.json'
+    if (Test-Path $lf) { $excl += @((Get-Content $lf -Raw | ConvertFrom-Json).modules.target) }
+    $excl = $excl | Select-Object -Unique | ForEach-Object { [IO.Path]::GetFullPath((Join-Path $StepDir $_)).TrimEnd('\', '/') + [IO.Path]::DirectorySeparatorChar }
+    $own = Get-ChildItem $StepDir -Recurse -Filter *.xaml | Where-Object { $p = $_.FullName; -not ($excl | Where-Object { $p.StartsWith($_, [StringComparison]::OrdinalIgnoreCase) }) }
+    $cache = @{}
+    foreach ($xf in $own) {
+        $rel = [IO.Path]::GetRelativePath($StepDir, $xf.FullName) -replace '\\', '/'
+        foreach ($inv in @(Get-XamlInvocations (Get-Content $xf.FullName -Raw))) {
+            if ($inv.dynamic) { [pscustomobject]@{ level = 'aviso'; msg = "${rel}: llamada con ruta dinámica '$($inv.file)' → no se puede validar" }; continue }
+            $tgt = Join-Path $StepDir $inv.file
+            if (-not (Test-Path $tgt)) { [pscustomobject]@{ level = 'error'; msg = "$rel → $($inv.file): el XAML no existe" }; continue }
+            if (-not $cache.ContainsKey($tgt)) { $cache[$tgt] = Get-XamlContract (Get-Content $tgt -Raw) }
+            $c = $cache[$tgt]; $at = "$rel → $($inv.file)"
+            foreach ($n in $inv.args.Keys) {
+                $a = $inv.args[$n]; $w = $c[$n]
+                if (-not $w) {
+                    $sug = $c.Keys | Sort-Object { Get-Distance $n $_ } | Select-Object -First 1
+                    $hint = if ($sug -and (Get-Distance $n $sug) -le 2) { " (¿${sug}?)" } else { '' }
+                    [pscustomobject]@{ level = 'error'; msg = "${at}: pasa $n, que no existe$hint" }
+                }
+                elseif ($w.dir -ne $a.dir) { [pscustomobject]@{ level = 'error'; msg = "${at}: $n se pasa como $($a.dir), es $($w.dir)" } }
+                elseif ($w.type -ne $a.type) { [pscustomobject]@{ level = 'error'; msg = "${at}: $n pasa $(Format-XamlType $a.type), espera $(Format-XamlType $w.type)" } }
+            }
+            foreach ($n in $c.Keys) {
+                $w = $c[$n]
+                if ($w.dir -ne 'Out' -and $w.required -and -not $w.default -and -not $inv.args.ContainsKey($n)) { [pscustomobject]@{ level = 'error'; msg = "${at}: falta $n (obligatorio)" } }
+            }
+        }
+    }
+}
+
+Export-ModuleMember -Function Get-XamlContract, Get-XamlInvocations, Compare-XamlContract, Compare-ModuleContract, Test-StepContract, Test-StepCalls
