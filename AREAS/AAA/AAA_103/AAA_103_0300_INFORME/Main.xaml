@@ -11,7 +11,6 @@
       <ui:InvokeWorkflowFile.Arguments>
         <InArgument x:TypeArguments="x:String" x:Key="in_Id">[v_in_Id]</InArgument>
         <OutArgument x:TypeArguments="sd1:DataTable" x:Key="out_Datos">[v_out_Datos]</OutArgument>
-        <OutArgument x:TypeArguments="x:Int32" x:Key="out_Total">[v_out_Total]</OutArgument>
       </ui:InvokeWorkflowFile.Arguments>
     </ui:InvokeWorkflowFile>
     <ui:InvokeWorkflowFile WorkflowFileName="Modules\M_GAMMA\Logout.xaml" />
