@@ -7,16 +7,20 @@ param([string]$Repo = '.', [Parameter(Mandatory)][string]$From, [string]$To = 'H
 $ErrorActionPreference = 'Stop'
 function G { $rest = @($args | Select-Object -Skip 1); $o = & git -C $args[0] @rest 2>$null; if ($LASTEXITCODE) { $null } else { $o } }
 $created = @()
-foreach ($c in @(G $Repo rev-list --reverse "$From..$To" -- 'MODULOS/.versions')) {
-    foreach ($f in @(G $Repo diff-tree --no-commit-id --name-only -r $c -- 'MODULOS/.versions')) {
-        $mod = [IO.Path]::GetFileNameWithoutExtension($f)
-        $ver = ((G $Repo show "${c}:$f") -join '').Trim()
-        if (-not $ver) { continue }
-        $tag = "$mod/v$ver"
-        if (G $Repo rev-parse -q --verify "refs/tags/$tag") { "ya existe $tag"; continue }
-        & git -C $Repo tag $tag $c; if ($LASTEXITCODE) { throw "tag $tag" }
-        $created += $tag
-    }
+# Solo la línea de master (--first-parent: el commit de merge de cada PR, no sus commits intermedios) y, por módulo,
+# solo la ÚLTIMA versión del push: un PR que pasó por v1.4.0 y acabó en v2.0.0 genera solo v2.0.0 (E10).
+$last = [ordered]@{}
+foreach ($c in @(G $Repo rev-list --first-parent --reverse "$From..$To")) {
+    foreach ($f in @(G $Repo diff --name-only "$c^" $c -- 'MODULOS/.versions')) { $last[[IO.Path]::GetFileNameWithoutExtension($f)] = @{ c = $c; f = $f } }
+}
+foreach ($mod in $last.Keys) {
+    $c = $last[$mod].c
+    $ver = ((G $Repo show "${c}:$($last[$mod].f)") -join '').Trim()
+    if (-not $ver) { continue }
+    $tag = "$mod/v$ver"
+    if (G $Repo rev-parse -q --verify "refs/tags/$tag") { "ya existe $tag"; continue }
+    & git -C $Repo tag $tag $c; if ($LASTEXITCODE) { throw "tag $tag" }
+    $created += $tag
 }
 foreach ($f in @(G $Repo diff --name-only $From $To -- 'AREAS/*/*/*/project.json')) {
     $step = ($f -split '/')[3]
