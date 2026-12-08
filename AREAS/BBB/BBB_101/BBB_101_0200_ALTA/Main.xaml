@@ -5,7 +5,7 @@
     <ui:InvokeWorkflowFile WorkflowFileName="Modules\M_ALFA\Logout.xaml" />
     <ui:InvokeWorkflowFile WorkflowFileName="Modules\M_GAMMA\Login.xaml">
       <ui:InvokeWorkflowFile.Arguments>
-        <InArgument x:TypeArguments="x:String" x:Key="in_Usuario">[v_in_Usuario]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_Usaurio">[v_in_Usuario]</InArgument>
         <InArgument x:TypeArguments="x:String" x:Key="in_Clave">[v_in_Clave]</InArgument>
       </ui:InvokeWorkflowFile.Arguments>
     </ui:InvokeWorkflowFile>
