@@ -91,6 +91,7 @@ function Test-StepContract($StepDir, $Target, $Changes) {
     # Problemas que impiden actualizar el step: llamadas del step (fuera de la copia del módulo) a XAML del módulo con cambios incompatibles.
     $Target = $Target -replace '\\', '/'
     $brk = @($Changes | Where-Object breaking)
+    if (-not $brk.Count) { return @() }   # sin cambios incompatibles, nada puede romper (ni las llamadas dinámicas)
     $tdir = [IO.Path]::GetFullPath((Join-Path $StepDir $Target)).TrimEnd('\', '/') + [IO.Path]::DirectorySeparatorChar
     $problems = foreach ($xf in Get-ChildItem $StepDir -Recurse -Filter *.xaml | Where-Object { -not $_.FullName.StartsWith($tdir, [StringComparison]::OrdinalIgnoreCase) }) {
         $rel = [IO.Path]::GetRelativePath($StepDir, $xf.FullName) -replace '\\', '/'
