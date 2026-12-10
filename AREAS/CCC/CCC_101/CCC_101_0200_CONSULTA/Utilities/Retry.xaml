@@ -1,6 +1,6 @@
 <Activity x:Class="Retry" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-  <!-- POC UTILITIES 1.0.0 -->
+  <!-- POC UTILITIES 2.1.0 -->
   <Sequence DisplayName="UTILITIES/Retry.xaml">
-    <WriteLine Text="UTILITIES Retry.xaml v1.0.0" />
+    <WriteLine Text="UTILITIES Retry.xaml v2.1.0" />
   </Sequence>
 </Activity>

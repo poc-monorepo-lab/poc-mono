@@ -27,11 +27,11 @@
     },
     {
       "name": "UTILITIES",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "target": "Utilities",
       "path": "MODULOS/UTILITIES",
-      "commit": "21783be980cb86775ef1e31823e3c71856376c00",
-      "tree": "c55e34e2569c31aac17f746257bf6e3393ec7ff0"
+      "commit": "c26938d9de45d7dbf0b0e528e0a4f01c513183ba",
+      "tree": "5262177c905f22b8f723121ba6dba35771644129"
     }
   ]
 }
