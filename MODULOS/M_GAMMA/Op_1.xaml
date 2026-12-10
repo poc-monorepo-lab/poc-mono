@@ -1,7 +1,7 @@
 <Activity x:Class="Op_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:this="clr-namespace:" xmlns:sd="clr-namespace:System.Data;assembly=System.Data" xmlns:ss="clr-namespace:System.Security;assembly=mscorlib">
   <x:Members>
     <x:Property Name="in_Id" Type="InArgument(x:String)" />
-    <x:Property Name="out_Datos" Type="OutArgument(sd:DataTable)" />
+    <x:Property Name="out_Tabla" Type="OutArgument(sd:DataTable)" />
   </x:Members>
   <!-- POC M_GAMMA 1.4.0 -->
   <Sequence DisplayName="M_GAMMA/Op_1.xaml">
