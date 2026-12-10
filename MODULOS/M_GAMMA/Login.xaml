@@ -2,6 +2,7 @@
   <x:Members>
     <x:Property Name="in_Usuario" Type="InArgument(x:String)" />
     <x:Property Name="in_Clave" Type="InArgument(ss:SecureString)" />
+    <x:Property Name="in_Dominio" Type="InArgument(x:String)" />
     <x:Property Name="out_Ok" Type="OutArgument(x:Boolean)" />
   </x:Members>
   <!-- POC M_GAMMA 1.4.0 -->
