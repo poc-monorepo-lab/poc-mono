@@ -1,4 +1,4 @@
-<Activity x:Class="Main" xmlns:sd1="clr-namespace:System.Data;assembly=System.Data" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity x:Class="Main" xmlns:ss="clr-namespace:System.Security;assembly=mscorlib" xmlns:sd1="clr-namespace:System.Data;assembly=System.Data" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <Sequence DisplayName="BBB_101_0200_ALTA">
     <ui:InvokeWorkflowFile WorkflowFileName="Modules\M_ALFA\Login.xaml" />
     <ui:InvokeWorkflowFile WorkflowFileName="Modules\M_ALFA\Op_1.xaml" />
@@ -6,7 +6,7 @@
     <ui:InvokeWorkflowFile WorkflowFileName="Modules\M_GAMMA\Login.xaml">
       <ui:InvokeWorkflowFile.Arguments>
         <InArgument x:TypeArguments="x:String" x:Key="in_Usuario">[v_in_Usuario]</InArgument>
-        <InArgument x:TypeArguments="x:String" x:Key="in_Clave">[v_in_Clave]</InArgument>
+        <InArgument x:TypeArguments="ss:SecureString" x:Key="in_Clave">[v_in_Clave]</InArgument>
       </ui:InvokeWorkflowFile.Arguments>
     </ui:InvokeWorkflowFile>
     <ui:InvokeWorkflowFile WorkflowFileName="Modules\M_GAMMA\Op_1.xaml" />
