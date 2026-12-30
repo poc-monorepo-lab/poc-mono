@@ -1,6 +1,6 @@
 # Verifica los modules.lock.json de los steps (se ejecuta en CI y en local). Autónomo: sin dependencias.
 # Por cada entrada del manifiesto:
-#   1. el tag <M>/v<versión> existe en el repo de módulos y apunta al commit declarado
+#   1. el tag <M>/v<versión> existe en el repo de módulos
 #   2. el árbol del módulo en ese tag coincide con el declarado
 #   3. la copia en el step es idéntica (mismo hash de árbol)
 # Y además: toda carpeta bajo Modules/ (o Utilities/) del step está declarada en el manifiesto.
@@ -34,7 +34,7 @@ foreach ($l in $locks) {
         $tag = "$($e.name)/v$($e.version)"
         $tagCommit = G $SourceRepo rev-parse --verify -q "$tag^{commit}"
         if (-not $tagCommit) { Fail $l "$($e.name): no existe el tag $tag en el repo de módulos"; continue }
-        if ($tagCommit -ne $e.commit) { Fail $l "$($e.name): el commit declarado no es el del tag $tag" }
+        # 'commit' es solo informativo: squash y rebase cambian el SHA; la integridad la dan el tag (protegido) y la huella
         $tagTree = G $SourceRepo rev-parse "${tag}:$($e.path)"
         if ($tagTree -ne $e.tree) { Fail $l "$($e.name): la huella (tree) declarada no corresponde a $tag" }
         $copy = G $Repo rev-parse "${Rev}:$step/$($e.target)"
