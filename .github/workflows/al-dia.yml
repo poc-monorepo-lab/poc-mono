@@ -1,0 +1,32 @@
+name: al-dia
+# Estado `al-dia` en los PR a master: rojo solo si master ha cambiado un fichero que también cambia el PR.
+# Evita que GitHub mezcle líneas de dos versiones de un mismo XAML. Se resuelve con "Subir" en el cliente.
+# Se recalcula en todos los PR abiertos al abrir/actualizar uno y cada vez que avanza master.
+on:
+  # pull_request_target: se ejecuta la versión de master de este fichero y de los scripts, no la del PR
+  pull_request_target:
+    types: [opened, synchronize, reopened, edited]
+    branches: [master]
+  push:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: read
+  statuses: write
+concurrency:
+  group: al-dia
+  cancel-in-progress: false
+jobs:
+  recalcular:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: master
+          fetch-depth: 0
+      - name: Estado de los PR abiertos
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./.github/scripts/Update-FreshStatus.ps1 -Repository $env:GITHUB_REPOSITORY
